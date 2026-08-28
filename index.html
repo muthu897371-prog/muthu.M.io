@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OA-GUARD | AI Joint Health</title>
+  <meta name="description" content="OA-GUARD - AI-assisted early osteoarthritis risk detection and prevention support.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home">OA<span>-GUARD</span></a>
+    <nav>
+      <a href="#home">Home</a><a href="#features">Features</a><a href="#assessment">Assessment</a>
+      <a href="#plan">My Plan</a><a href="#progress">Progress</a>
+    </nav>
+    <button class="btn small" onclick="startAssessment()">Start Assessment</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <div class="badge">🤖 AI-ASSISTED JOINT HEALTH</div>
+        <h1>Detect risk early.<br><span>Take action today.</span></h1>
+        <p>OA-GUARD combines health assessment, movement analysis and personalized exercise and nutrition guidance to support better joint health.</p>
+        <div class="actions">
+          <button class="btn" onclick="startAssessment()">Start Free Assessment</button>
+          <a class="btn outline" href="#features">Explore Features</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="knee">🦵</div>
+        <div class="scan-ring"></div>
+        <div class="ai-label">AI MOVEMENT ANALYSIS</div>
+        <div class="mini-stats"><b>62/100</b><small>Demo Risk Estimate</small></div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head"><span>HOW IT WORKS</span><h2>From assessment to action</h2></div>
+      <div class="steps">
+        <div><b>01</b><h3>Assess</h3><p>Answer a simple joint-health and lifestyle questionnaire.</p></div>
+        <div><b>02</b><h3>Analyze</h3><p>Use optional smartphone gait analysis to explore movement patterns.</p></div>
+        <div><b>03</b><h3>Personalize</h3><p>Receive tailored prevention-support recommendations.</p></div>
+        <div><b>04</b><h3>Track</h3><p>Monitor activity, exercise and assessment trends over time.</p></div>
+      </div>
+      <div class="feature-grid">
+        <article>🤖<h3>AI Risk Assessment</h3><p>Get an AI-assisted risk estimate based on your inputs.</p></article>
+        <article>🚶<h3>Gait Analysis</h3><p>Explore walking and movement patterns using your phone.</p></article>
+        <article>🏃<h3>Exercise Plan</h3><p>Receive general mobility, strength and low-impact activity guidance.</p></article>
+        <article>🥗<h3>Nutrition Guidance</h3><p>Build balanced, healthy eating habits that support overall wellness.</p></article>
+        <article>📈<h3>Progress Tracking</h3><p>See activity, adherence and assessment trends.</p></article>
+        <article>👨‍⚕️<h3>Professional Guidance</h3><p>Know when professional healthcare evaluation may be appropriate.</p></article>
+      </div>
+    </section>
+
+    <section id="assessment" class="section assessment">
+      <div class="section-head"><span>AI ASSESSMENT</span><h2>Understand your current risk profile</h2></div>
+      <div class="assessment-box">
+        <div class="progress"><div id="bar"></div></div>
+        <p id="stepLabel">Step 1 of 3</p>
+        <div id="question"></div>
+        <div class="question-actions">
+          <button class="btn outline" id="backBtn" onclick="previousStep()" style="display:none">Back</button>
+          <button class="btn" onclick="nextStep()">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="section result-section hidden">
+      <div class="result-card">
+        <div><span>AI-ASSISTED RISK ESTIMATE</span><h2 id="riskText">Moderate</h2><p>This is a prototype risk estimate, not a medical diagnosis.</p></div>
+        <div class="score" id="score">62</div>
+      </div>
+      <div class="recommendations">
+        <article><h3>🏃 Your Exercise Plan</h3><ul><li>Gentle mobility exercises</li><li>Low-impact aerobic activity</li><li>Progressive lower-body strengthening</li></ul></article>
+        <article><h3>🥗 Nutrition Guidance</h3><ul><li>Vegetables and fruits</li><li>Whole grains and pulses</li><li>Balanced protein and healthy fats</li><li>Stay adequately hydrated</li></ul></article>
+      </div>
+    </section>
+
+    <section id="plan" class="section">
+      <div class="section-head"><span>PERSONALIZED PLAN</span><h2>What should I do next?</h2></div>
+      <div class="daily">
+        <div><h3>🌅 Morning Mobility</h3><p>5 minute gentle mobility routine</p><button onclick="complete(this)">Mark Complete</button></div>
+        <div><h3>🚶 Low-impact Activity</h3><p>15 minute comfortable activity</p><button onclick="complete(this)">Mark Complete</button></div>
+        <div><h3>🦵 Strength Routine</h3><p>10 minute beginner strengthening</p><button onclick="complete(this)">Mark Complete</button></div>
+        <div><h3>💧 Hydration</h3><p>Keep regular hydration through the day</p><button onclick="complete(this)">Mark Complete</button></div>
+      </div>
+    </section>
+
+    <section id="progress" class="section">
+      <div class="section-head"><span>PROGRESS</span><h2>Your joint-health journey</h2></div>
+      <div class="dashboard">
+        <div class="metric"><small>Risk Estimate</small><strong>62/100</strong><span>Demo data</span></div>
+        <div class="metric"><small>Activity</small><strong>4,280</strong><span>steps today</span></div>
+        <div class="metric"><small>Exercise</small><strong>68%</strong><span>completed</span></div>
+        <div class="metric"><small>Plan</small><strong id="completed">0/4</strong><span>tasks done</span></div>
+      </div>
+      <div class="chart">
+        <h3>Assessment Trend</h3>
+        <div class="bars"><i style="height:55%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:74%"></i></div>
+        <div class="axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>OA-GUARD</strong><p>AI-assisted joint health and prevention support.</p>
+    <small>OA-GUARD does not diagnose, treat or cure osteoarthritis and does not replace professional medical advice.</small>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
